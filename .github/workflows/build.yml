@@ -1,0 +1,27 @@
+name: Build Java app
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: terraform-aws-DevOps-main
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "8"
+      - name: Build
+        run: mvn -B clean package -DskipTests
+      - uses: actions/upload-artifact@v6
+        with:
+          name: app-jar
+          path: terraform-aws-DevOps-main/target/*.jar
